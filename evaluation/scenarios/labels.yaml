@@ -1,0 +1,13 @@
+# aiops-motoru/evaluation/scenarios/labels.yaml
+#
+# Adım: 6.3  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Her senaryo için doğru cevaplar (etiketler).
+#
+# Nasıl çalışır:
+#   - Gerçek kök neden, beklenen öncelik, doğru runbook ve kabul edilebilir tespit süresi.
+#
+# İlişkili dosyalar:
+#   - demo/chaos/scenarios.yaml
+#   - evaluation/run_eval.py

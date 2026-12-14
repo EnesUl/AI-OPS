@@ -1,0 +1,19 @@
+-- aiops-motoru/db/migrations/001_init.sql
+--
+-- Adım: 1.3  (IMPLEMENTATION_PLAN.md)
+--
+-- Amaç:
+--   Veritabanı şeması.
+--
+-- Nasıl çalışır:
+--   - CREATE EXTENSION vector; ile pgvector açılır.
+--   - Tablolar: incidents, anomalies, rca_results, approvals, actions, incident_embeddings (embedding vector(N), HNSW indeksi).
+--
+-- İlişkili dosyalar:
+--   - shared/aiops_common/db.py
+--   - services/rca/app/embeddings.py (N boyutu)
+--   - docker-compose.yml (postgres init klasörü)
+--
+-- Yapılacaklar:
+--   [ ] incidents.fingerprint üzerine indeks
+--   [ ] Zaman alanlarında timestamptz kullan.

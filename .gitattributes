@@ -1,0 +1,18 @@
+# aiops-motoru/.gitattributes
+#
+# Adım: 1.1  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Satır sonlarını tüm işletim sistemlerinde tutarlı tutar.
+#
+# Nasıl çalışır:
+#   - Windows'ta git dosyaları CRLF satır sonuyla açabilir; bu, konteyner içindeki script'leri ve YAML dosyalarını bozabilir.
+#   - Tüm metin dosyaları depoda LF olarak saklanır.
+#
+# İlişkili dosyalar:
+#   - .gitignore
+#   - Dockerfile'lar ve scripts/
+#
+# Yapılacaklar:
+#   [ ] * text=auto eol=lf
+#   [ ] *.png binary

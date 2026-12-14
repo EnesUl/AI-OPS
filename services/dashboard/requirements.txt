@@ -1,0 +1,14 @@
+# aiops-motoru/services/dashboard/requirements.txt
+#
+# Adım: 3.4  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Pano bağımlılıkları.
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#
+# Yapılacaklar:
+#   [ ] streamlit>=1.68
+#   [ ] httpx
+#   [ ] pandas

@@ -1,0 +1,19 @@
+# aiops-motoru/services/ingestor/requirements.txt
+#
+# Adım: 1.5  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Ingestor servisinin Python bağımlılıkları.
+#
+# Nasıl çalışır:
+#   - Sürümleri ilk kurulumda sabitle (pip freeze).
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#
+# Yapılacaklar:
+#   [ ] fastapi>=0.168
+#   [ ] uvicorn>=0.56
+#   [ ] redis>=8.2
+#   [ ] docker (Docker SDK)
+#   [ ] pydantic-settings

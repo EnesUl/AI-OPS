@@ -1,0 +1,20 @@
+# aiops-motoru/pyproject.toml
+#
+# Adım: 1.1  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Proje meta verisi ve geliştirme araçlarının (ruff, pytest) ayarları.
+#
+# Nasıl çalışır:
+#   - Her servisin kendi requirements.txt'i vardır; bu dosya yalnızca yerel geliştirme ve test içindir.
+#   - shared/ paketi burada düzenlenebilir (editable) kurulum olarak tanımlanır, böylece testler aiops_common'ı import edebilir.
+#
+# İlişkili dosyalar:
+#   - shared/aiops_common/
+#   - tests/
+#   - .github/workflows/ci.yml
+#   - Makefile
+#
+# Yapılacaklar:
+#   [ ] requires-python = ">=3.12" yaz (servisler konteynerde Python 3.12 ile çalışır; yerel testler için de 3.12 kur).
+#   [ ] [tool.pytest.ini_options] ve [tool.ruff] bölümlerini ekle.

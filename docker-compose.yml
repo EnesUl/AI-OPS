@@ -1,0 +1,24 @@
+# aiops-motoru/docker-compose.yml
+#
+# Adım: 1.3  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Ana sistemin tüm servislerini tek komutla ayağa kaldırır.
+#
+# Nasıl çalışır:
+#   - Servisler: redis (Streams, maxmemory ayarlı), postgres (pgvector imajı), ingestor, detector, rca, actions, api, dashboard, docker-socket-proxy.
+#   - Python servisleri services/*/Dockerfile ile python:3.12-slim tabanından derlenir.
+#   - Docker soketine doğrudan erişim yok: ingestor ve actions yalnızca docker-socket-proxy üzerinden, izin verilen API'lerle (loglar, container restart) konuşur.
+#   - Aynı dosya Linux'ta Docker Engine ile, Windows ve macOS'ta Docker Desktop ile değişiklik yapmadan çalışır; konteynerler her yerde Linux imajıdır.
+#   - Her servise mem_limit konur; ilk hafta scripts/measure_resources.py ile gerçek değerler ölçülüp güncellenir.
+#
+# İlişkili dosyalar:
+#   - docker-compose.demo.yml (demo servisleri bunun üzerine eklenir)
+#   - db/migrations/001_init.sql (postgres ilk açılışta çalıştırır)
+#   - services/*/Dockerfile
+#   - .env.example
+#
+# Yapılacaklar:
+#   [ ] pgvector/pgvector:pg16 imajını kullan.
+#   [ ] redis için --maxmemory 256mb ayarı.
+#   [ ] healthcheck'leri tanımla, depends_on: condition: service_healthy kullan.

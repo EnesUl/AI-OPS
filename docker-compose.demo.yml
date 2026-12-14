@@ -1,0 +1,18 @@
+# aiops-motoru/docker-compose.demo.yml
+#
+# Adım: 1.4  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Hata üretilebilen demo ortamını ana sisteme ekler.
+#
+# Nasıl çalışır:
+#   - shop-api (bilerek arıza çıkarabilen örnek servis) ve load-generator (sürekli trafik) servislerini tanımlar.
+#   - docker compose -f docker-compose.yml -f docker-compose.demo.yml up ile birlikte çalışır.
+#
+# İlişkili dosyalar:
+#   - demo/shop-api/
+#   - demo/load-generator/generator.py
+#   - demo/chaos/inject.py (shop-api'nin /faults uç noktasını çağırır)
+#
+# Yapılacaklar:
+#   [ ] shop-api'yi aiops.monitor=true etiketiyle işaretle; ingestor bu etikete bakarak log toplar.

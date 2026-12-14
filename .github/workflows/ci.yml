@@ -1,0 +1,15 @@
+# aiops-motoru/.github/workflows/ci.yml
+#
+# Adım: 6.4  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Her push'ta otomatik kontrol.
+#
+# Nasıl çalışır:
+#   - Birim testler üç işletim sisteminde çalışır (ubuntu-latest, windows-latest, macos-latest); böylece kodun platformdan bağımsız kaldığı her push'ta kontrol edilir.
+#   - Diğer adımlar: Python 3.12 kurulumu, ruff ile kod stili, Docker imajlarının derlenebildiğinin kontrolü (Linux runner'da).
+#
+# İlişkili dosyalar:
+#   - pyproject.toml
+#   - tests/unit/
+#   - services/*/Dockerfile

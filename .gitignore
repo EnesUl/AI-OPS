@@ -1,0 +1,15 @@
+# aiops-motoru/.gitignore
+#
+# Adım: 1.1  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Git'e girmemesi gereken dosyaları listeler.
+#
+# Nasıl çalışır:
+#   - Python önbellekleri (__pycache__, .pytest_cache), sanal ortamlar (.venv), .env, Drain3 yerel durum dosyaları, değerlendirme çıktıları ve işletim sistemi artıkları (.DS_Store, Thumbs.db) burada dışlanır.
+#
+# İlişkili dosyalar:
+#   - .env.example: gerçek .env asla commitlenmez, şablonu bu dosyadır.
+#
+# Yapılacaklar:
+#   [ ] __pycache__/, .venv/, .env, *.bin, evaluation/results/ satırlarını ekle.

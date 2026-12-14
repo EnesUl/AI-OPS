@@ -1,0 +1,19 @@
+# aiops-motoru/services/detector/requirements.txt
+#
+# Adım: 2.1  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Detector servisinin Python bağımlılıkları.
+#
+# Nasıl çalışır:
+#   - drain3 2022'den beri güncellenmiyor; sürümü sabitle ve testlerle koru.
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#
+# Yapılacaklar:
+#   [ ] drain3==0.9.11
+#   [ ] river>=0.27
+#   [ ] redis>=8.2
+#   [ ] psycopg[binary,pool]>=3.3
+#   [ ] pydantic-settings

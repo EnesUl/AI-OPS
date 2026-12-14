@@ -1,0 +1,19 @@
+# aiops-motoru/services/actions/requirements.txt
+#
+# Adım: 5.1  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Actions servisinin Python bağımlılıkları.
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#
+# Yapılacaklar:
+#   [ ] fastapi>=0.168
+#   [ ] uvicorn>=0.56
+#   [ ] slack_sdk
+#   [ ] httpx
+#   [ ] docker
+#   [ ] pyyaml
+#   [ ] redis>=8.2
+#   [ ] psycopg[binary,pool]>=3.3

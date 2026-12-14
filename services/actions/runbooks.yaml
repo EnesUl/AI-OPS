@@ -1,0 +1,19 @@
+# aiops-motoru/services/actions/runbooks.yaml
+#
+# Adım: 6.1  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   İzin verilen otomatik düzeltmelerin beyaz listesi.
+#
+# Nasıl çalışır:
+#   - Her runbook: ad, açıklama, hangi servislere uygulanabilir, parametreler, zaman aşımı, doğrulama kuralı.
+#   - Listede olmayan hiçbir eylem çalıştırılamaz.
+#
+# İlişkili dosyalar:
+#   - app/runbooks/registry.py
+#   - docs/runbook-policy.md
+#   - services/rca/app/prompts/rca_system.md
+#
+# Yapılacaklar:
+#   [ ] restart_container (yalnızca aiops.monitor=true etiketli konteynerler)
+#   [ ] clear_cache (yalnızca shop-api)

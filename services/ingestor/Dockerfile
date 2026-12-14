@@ -1,0 +1,16 @@
+# aiops-motoru/services/ingestor/Dockerfile
+#
+# Adım: 1.5  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Veri toplama servisinin konteyner tanımı.
+#
+# Nasıl çalışır:
+#   - python:3.12-slim tabanı kullanılır.
+#   - Önce shared/ paketi, sonra requirements.txt kurulur, en son app/ kopyalanır (katman önbelleği için).
+#   - Root olmayan kullanıcıyla çalışır.
+#
+# İlişkili dosyalar:
+#   - requirements.txt
+#   - shared/aiops_common/
+#   - docker-compose.yml

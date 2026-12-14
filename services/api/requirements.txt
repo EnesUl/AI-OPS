@@ -1,0 +1,15 @@
+# aiops-motoru/services/api/requirements.txt
+#
+# Adım: 3.3  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   API servisinin Python bağımlılıkları.
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#
+# Yapılacaklar:
+#   [ ] fastapi>=0.168
+#   [ ] uvicorn>=0.56
+#   [ ] redis>=8.2
+#   [ ] psycopg[binary,pool]>=3.3

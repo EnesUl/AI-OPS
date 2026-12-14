@@ -1,0 +1,20 @@
+# aiops-motoru/shared/pyproject.toml
+#
+# Adım: 1.2  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   aiops_common paketinin kurulum tanımı.
+#
+# Nasıl çalışır:
+#   - Servis Dockerfile'ları 'pip install ./shared' ile bu paketi kurar; testler için kökteki pyproject.toml bunu düzenlenebilir modda kurar.
+#   - Bu yüzden docker-compose.yml'de servislerin build context'i repo kökü olmalı (context: ., dockerfile: services/<ad>/Dockerfile).
+#
+# İlişkili dosyalar:
+#   - shared/aiops_common/
+#   - services/*/Dockerfile
+#   - docker-compose.yml
+#   - pyproject.toml
+#
+# Yapılacaklar:
+#   [ ] name = "aiops-common", requires-python = ">=3.12"
+#   [ ] Bağımlılıklar: pydantic>=2.14, pydantic-settings, redis>=8.2, psycopg[binary,pool]>=3.3, pgvector>=0.5

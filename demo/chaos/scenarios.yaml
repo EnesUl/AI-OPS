@@ -1,0 +1,14 @@
+# aiops-motoru/demo/chaos/scenarios.yaml
+#
+# Adım: 2.5  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Arıza senaryoları ve beklenen sonuçlar.
+#
+# Nasıl çalışır:
+#   - Her senaryo: hangi arıza, ne zaman, ne kadar süre, beklenen öncelik ve beklenen runbook.
+#   - evaluation/ bu dosyayı doğru cevap anahtarı olarak kullanır.
+#
+# İlişkili dosyalar:
+#   - demo/chaos/inject.py
+#   - evaluation/scenarios/labels.yaml

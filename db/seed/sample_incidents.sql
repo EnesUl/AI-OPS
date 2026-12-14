@@ -1,0 +1,12 @@
+-- aiops-motoru/db/seed/sample_incidents.sql
+--
+-- Adım: 4.5  (IMPLEMENTATION_PLAN.md)
+--
+-- Amaç:
+--   Benzer olay aramasını test etmek için örnek geçmiş olaylar.
+--
+-- Nasıl çalışır:
+--   - 5–10 kurgusal olay: veritabanı bağlantı havuzu dolması, bellek sızıntısı, yavaş sorgu vb. kök neden ve çözümleriyle.
+--
+-- İlişkili dosyalar:
+--   - services/rca/app/similar_incidents.py

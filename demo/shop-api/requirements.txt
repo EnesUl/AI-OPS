@@ -1,0 +1,13 @@
+# aiops-motoru/demo/shop-api/requirements.txt
+#
+# Adım: 1.4  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Demo servisinin bağımlılıkları.
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#
+# Yapılacaklar:
+#   [ ] fastapi>=0.168
+#   [ ] uvicorn>=0.56
