@@ -16,5 +16,60 @@
 #   - Makefile
 #
 # Yapılacaklar:
-#   [ ] requires-python = ">=3.12" yaz (servisler konteynerde Python 3.12 ile çalışır; yerel testler için de 3.12 kur).
-#   [ ] [tool.pytest.ini_options] ve [tool.ruff] bölümlerini ekle.
+#   [x] requires-python = ">=3.12" yaz (servisler konteynerde Python 3.12 ile çalışır; yerel testler için de 3.12 kur).
+#   [x] [tool.pytest.ini_options] ve [tool.ruff] bölümlerini ekle.
+#
+# Yerel kurulum (bir sanal ortamda, repo kökünde):
+#   python -m venv .venv
+#   .venv/bin/python -m pip install -e ".[dev]"                  (Windows: .venv\Scripts\python ...)
+#   .venv/bin/python -m pip install -e ./shared                  (shared/pyproject.toml Adım 1.2'de yazılınca)
+#
+# shared/ düzenlenebilir kurulduğu için aiops_common içindeki değişiklikler hemen testlere yansır.
+# Bu dosyanın kendisi kod içermez; yalnızca geliştirme araçlarını ve ayarlarını tanımlar.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiops-motoru"
+version = "0.1.0"
+description = "Konteyner loglarından anomali yakalayan, LLM ile kök neden analizi yapan ve insan onayıyla düzeltme uygulayan AIOps motoru"
+readme = "README.md"
+requires-python = ">=3.12"
+# Çalışma zamanı bağımlılıkları servislerin requirements.txt dosyalarında ve shared/pyproject.toml'dadır.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "fakeredis>=2.26",
+    "pyyaml>=6.0",
+    "ruff>=0.8",
+]
+
+# Bu paket kod barındırmaz; kök dizindeki klasörler yanlışlıkla paket sayılmasın.
+[tool.setuptools]
+packages = []
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+# aiops_common kurulu değilse de import edilebilsin; services/ altı da kökten bulunsun.
+pythonpath = ["shared", "."]
+addopts = "-ra"
+markers = [
+    "integration: Docker'daki servisleri (Redis, Postgres) gerektiren uçtan uca testler",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# E501: dosya başlıklarındaki Türkçe açıklama satırları uzun; kod satırlarını `ruff format` düzenler.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["aiops_common"]

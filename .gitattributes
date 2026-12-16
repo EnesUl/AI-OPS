@@ -14,5 +14,18 @@
 #   - Dockerfile'lar ve scripts/
 #
 # Yapılacaklar:
-#   [ ] * text=auto eol=lf
-#   [ ] *.png binary
+#   [x] * text=auto eol=lf
+#   [x] *.png binary
+
+# Git metin dosyalarını kendisi tanır; hepsi hem depoda hem çalışma klasöründe LF olur.
+* text=auto eol=lf
+
+# İkili dosyalar: satır sonu dönüşümü ve metin farkı (diff) uygulanmaz.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.bin binary
