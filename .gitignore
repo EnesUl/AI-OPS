@@ -12,4 +12,43 @@
 #   - .env.example: gerçek .env asla commitlenmez, şablonu bu dosyadır.
 #
 # Yapılacaklar:
-#   [ ] __pycache__/, .venv/, .env, *.bin, evaluation/results/ satırlarını ekle.
+#   [x] __pycache__/, .venv/, .env, *.bin, evaluation/results/ satırlarını ekle.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Sanal ortamlar ---
+.venv/
+venv/
+
+# --- Test ve araç önbellekleri ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Gizli ayarlar: gerçek .env asla commitlenmez, yalnızca şablonu girer ---
+.env
+.env.*
+!.env.example
+
+# --- Drain3 yerel durum dosyaları ---
+*.bin
+
+# --- Değerlendirme çıktıları (run_eval.py üretir) ---
+evaluation/results/
+
+# --- Loglar ---
+*.log
+
+# --- Editör ve işletim sistemi artıkları ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
