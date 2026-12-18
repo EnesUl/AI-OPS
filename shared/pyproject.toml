@@ -16,5 +16,25 @@
 #   - pyproject.toml
 #
 # Yapılacaklar:
-#   [ ] name = "aiops-common", requires-python = ">=3.12"
-#   [ ] Bağımlılıklar: pydantic>=2.14, pydantic-settings, redis>=8.2, psycopg[binary,pool]>=3.3, pgvector>=0.5
+#   [x] name = "aiops-common", requires-python = ">=3.12"
+#   [x] Bağımlılıklar: pydantic>=2.14, pydantic-settings, redis>=8.2, psycopg[binary,pool]>=3.3, pgvector>=0.5
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiops-common"
+version = "0.1.0"
+description = "AIOps motorunun servisleri arasında paylaşılan ortak kod: ayarlar, şemalar, Redis Streams, veritabanı"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14",
+    "pydantic-settings",
+    "redis>=8.2",
+    "psycopg[binary,pool]>=3.3",
+    "pgvector>=0.5",
+]
+
+[tool.setuptools.packages.find]
+include = ["aiops_common*"]

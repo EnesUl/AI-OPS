@@ -7,7 +7,11 @@
 #
 # Nasıl çalışır:
 #   - Servis Dockerfile'ları bu klasörü kopyalayıp pip install ile kurar.
+#   - Burada alt modüller içe aktarılmaz: bir servis yalnızca ihtiyacı olanı yükler
+#     (ör. ingestor veritabanı kodunu yüklemez). Kullanım: from aiops_common.schemas import LogEvent
 #
 # İlişkili dosyalar:
 #   - services/*/Dockerfile
 #   - pyproject.toml
+
+__version__ = "0.1.0"
