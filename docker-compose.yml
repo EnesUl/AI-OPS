@@ -19,6 +19,65 @@
 #   - .env.example
 #
 # Yapılacaklar:
-#   [ ] pgvector/pgvector:pg16 imajını kullan.
-#   [ ] redis için --maxmemory 256mb ayarı.
-#   [ ] healthcheck'leri tanımla, depends_on: condition: service_healthy kullan.
+#   [x] pgvector/pgvector:pg16 imajını kullan.
+#   [x] redis için --maxmemory 256mb ayarı.
+#   [x] healthcheck'leri tanımla, depends_on: condition: service_healthy kullan.
+#
+# Şu an yalnızca altyapı servisleri (redis, postgres) tanımlı. Diğer servisler kendi adımlarında
+# eklenir (ingestor 1.5, detector 2.1, api 3.3, dashboard 3.4, rca 4.5, actions 5.4). Her biri
+# build context'ini repo kökü yapar (context: ., dockerfile: services/<ad>/Dockerfile) ve
+# depends_on ile redis ile postgres'in "service_healthy" olmasını bekler.
+#
+# Bu iki servisin portları yalnızca bu bilgisayara (127.0.0.1) açılır: yerel betikler ve
+# psql erişebilsin, ağdaki başkaları erişemesin.
+
+name: aiops-motoru
+
+services:
+  redis:
+    image: redis:8-alpine
+    # noeviction: bellek dolunca eski akış verisini sessizce silmek yerine yazma hatası verir.
+    # Akışların büyümesini MAXLEN (STREAM_MAXLEN) sınırlar, bu yüzden normalde dolmaz.
+    command: >
+      redis-server
+      --maxmemory 256mb
+      --maxmemory-policy noeviction
+      --appendonly yes
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+    mem_limit: 320m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      # .env içindeki değerler kullanılır; yoksa geliştirme varsayılanları (.env.example ile aynı).
+      POSTGRES_USER: ${POSTGRES_USER:-aiops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aiops_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-aiops}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Veri klasörü boşken ilk açılışta *.sql dosyaları sırayla çalıştırılır (şema + vector uzantısı).
+      # Şemayı değiştirince çalışması için: docker compose down -v (veritabanı verisini siler!)
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    mem_limit: 512m
+    healthcheck:
+      # $$ : compose'un değil, konteyner içindeki kabuğun değişkeni.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  postgres-data:
