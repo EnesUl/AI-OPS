@@ -1,0 +1,12 @@
+# aiops-motoru/demo/load-generator/requirements.txt
+#
+# Adım: 1.4  (IMPLEMENTATION_PLAN.md)
+#
+# Amaç:
+#   Trafik üretecinin bağımlılıkları.
+#
+# İlişkili dosyalar:
+#   - Dockerfile
+#   - generator.py
+
+httpx>=0.28
