@@ -9,5 +9,8 @@
 #   - Dockerfile
 #
 # Yapılacaklar:
-#   [ ] fastapi>=0.168
-#   [ ] uvicorn>=0.56
+#   [x] fastapi>=0.168
+#   [x] uvicorn>=0.56
+
+fastapi>=0.168
+uvicorn>=0.56
