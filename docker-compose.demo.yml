@@ -15,4 +15,52 @@
 #   - demo/chaos/inject.py (shop-api'nin /faults uç noktasını çağırır)
 #
 # Yapılacaklar:
-#   [ ] shop-api'yi aiops.monitor=true etiketiyle işaretle; ingestor bu etikete bakarak log toplar.
+#   [x] shop-api'yi aiops.monitor=true etiketiyle işaretle; ingestor bu etikete bakarak log toplar.
+#
+# Kullanım (kısaca: make demo):
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
+#   curl -X POST "http://localhost:8000/faults/error_burst?duration_s=120"   # arızayı aç (120 sn sonra kapanır)
+#   docker compose logs -f shop-api                                          # ERROR satırları akar
+#   curl -X DELETE http://localhost:8000/faults                              # tüm arızaları kapat
+#   Windows PowerShell'de curl yerine: curl.exe  (veya Invoke-RestMethod -Method Post -Uri ...)
+#
+# load-generator'a aiops.monitor etiketi VERİLMEZ: izleme sistemi yalnızca izlenen servisin (shop-api)
+# loglarını toplar; trafik üretecinin kendi çıktısı sisteme karışmasın.
+
+services:
+  shop-api:
+    build:
+      context: ./demo/shop-api
+    labels:
+      aiops.monitor: "true"
+    environment:
+      SERVICE_NAME: shop-api
+      LOG_LEVEL: INFO
+    # Arıza açmak için ana bilgisayardan erişilebilsin; yalnızca bu bilgisayara açık.
+    ports:
+      - "127.0.0.1:8000:8000"
+    mem_limit: 256m
+    healthcheck:
+      # python:3.12-slim içinde curl yok; Python ile kontrol edilir.
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  load-generator:
+    build:
+      context: ./demo/load-generator
+    environment:
+      TARGET_URL: http://shop-api:8000
+      BASE_RATE: "3"
+      WAVE_PERIOD_SEC: "600"
+    depends_on:
+      shop-api:
+        condition: service_healthy
+    mem_limit: 128m
+    restart: unless-stopped
